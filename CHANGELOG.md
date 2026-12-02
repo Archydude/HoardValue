@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.3
+- Updated for Retail patch 12.1.7.
+
 ## 1.6.2
 - Fixed: loot announcements now recognize multi-item stacks in non-English game clients and treat Warbound until equipped drops as bound.
 - Fixed: destroying an item stack from the window won't run during combat or while you're holding something on your cursor, and targets the exact bag slot you clicked.

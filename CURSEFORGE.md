@@ -67,7 +67,7 @@ Works on **Retail**, **Mists of Pandaria Classic**, **TBC Anniversary**, **WoW F
 
 This addon was made with AI.
 
-**Feedback and bug reports are welcome** in the comments.
+**Feedback, suggestions, and bug reports are welcome** in the comments or by sending me a message on Discord.
 ```
 ---
 
@@ -75,19 +75,22 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\HoardValue-1.6.2.zip`
+**File:** `dist\HoardValue-1.6.3.zip`
 
 **Display name**
 ```
-Hoard Value 1.6.2
+Hoard Value 1.6.3
 ```
 
 **Release type:** `Release`
 
-**Game versions:** Retail `12.1.0` and `12.1.5`, Mists of Pandaria Classic `5.5.4`, TBC Anniversary `2.5.6`, WoW Forever `1.60.1` (if CurseForge lists it yet), Classic Era `1.15.9` (covers Season of Discovery).
+**Game versions:** Retail `12.1.0`, `12.1.5` and `12.1.7`, Mists of Pandaria Classic `5.5.4`, TBC Anniversary `2.5.6`, WoW Forever `1.60.1` (if CurseForge lists it yet), Classic Era `1.15.9` (covers Season of Discovery).
 
 **Changelog** (paste only the newest part; 1.0.0 is already on CurseForge)
 ```markdown
+1.6.3
+- Updated for Retail patch 12.1.7.
+
 1.6.2
 - Fixed: loot announcements now recognize multi-item stacks in non-English game clients and treat Warbound until equipped drops as bound.
 - Fixed: destroying an item stack from the window won't run during combat or while you're holding something on your cursor, and targets the exact bag slot you clicked.
