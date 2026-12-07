@@ -512,6 +512,7 @@ end
 ns.Listen("DataChanged", markDirty)
 ns.Listen("ItemInfoLoaded", markDirty)
 ns.Listen("SettingChanged", markDirty)
+ns.Listen("PricesChanged", markDirty)
 
 local function selectTab(index)
 	ns.db.tab = index

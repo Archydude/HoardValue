@@ -17,6 +17,7 @@ end
 
 ns.Listen("DataChanged", forgetTotals)
 ns.Listen("ItemInfoLoaded", forgetTotals)
+ns.Listen("PricesChanged", forgetTotals)
 ns.Listen("SettingChanged", function(_, key)
 	totals = nil
 	if key == "minimap" and registered then

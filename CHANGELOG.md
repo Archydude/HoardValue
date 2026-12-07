@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.4
+- **Live Craftonomics prices and source label:** when pricing with **Craftonomics** (5.35.2 or later), the window, bag value, and minimap tooltip now update automatically after auction house scans and Craftonomics option changes, and the footer shows Craftonomics' active price source (such as `Craftonomics (Freshest: Auctionator)` or `Craftonomics (Freshest: Scan)`).
+- Fixed: moving items around inside your bank updates your saved bank snapshot reliably, and closing the auction house refreshes prices right away.
+
 ## 1.6.3
 - Updated for Retail patch 12.1.7.
 

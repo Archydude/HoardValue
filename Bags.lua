@@ -132,3 +132,4 @@ end
 ns.Listen("DataChanged", changed)
 ns.Listen("ItemInfoLoaded", changed)
 ns.Listen("SettingChanged", changed)
+ns.Listen("PricesChanged", changed)

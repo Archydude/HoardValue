@@ -2,10 +2,14 @@
 ArchdudeWhatsNew:Register("HoardValue", {
 	title = "Hoard Value",
 	icon = "Interface\\Icons\\INV_Misc_Coin_01",
-	version = "1.6.3",
+	version = "1.6.4",
 	seen = "HoardValueWhatsNew",
 	saved = { "HoardValueDB" },
 	changes = {
+		{ "1.6.4",
+			"|cffffd100Live Craftonomics prices and source label:|r when pricing with |cffffd100Craftonomics|r (5.35.2 or later), the window, bag value, and minimap tooltip now update automatically after auction house scans and Craftonomics option changes, and the footer shows Craftonomics' active price source (such as |cffffd100Craftonomics (Freshest: Auctionator)|r or |cffffd100Craftonomics (Freshest: Scan)|r).",
+			"Fixed: moving items around inside your bank updates your saved bank snapshot reliably, and closing the auction house refreshes prices right away.",
+		},
 		{ "1.6.3",
 			"Updated for Retail patch 12.1.7.",
 		},
@@ -37,9 +41,6 @@ ArchdudeWhatsNew:Register("HoardValue", {
 		},
 		{ "1.3.2",
 			"Fixed on WoW Forever: items in your reagent bag were counted as bank instead of bags, your keyring was counted as bank, and bank tabs after the fifth weren't counted. Open your bank once on each Forever character to clear the old bank count.",
-		},
-		{ "1.3.1",
-			"Fixed an error when opening the options during combat (\"tried to call the protected function 'OpenSettingsPanel()'\"). The options now open as soon as the fight ends.",
 		},
 	},
 })

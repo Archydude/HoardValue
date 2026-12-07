@@ -99,7 +99,10 @@ function ns.SourceLabel()
 	elseif ns.AuctionatorAPI() then
 		label = "Auctionator"
 	elseif ns.CraftonomicsAPI() then
-		label = "Craftonomics"
+		local api = ns.CraftonomicsAPI()
+		local ok, sub
+		if api.GetSourceLabel then ok, sub = pcall(api.GetSourceLabel, true) end
+		label = (ok and type(sub) == "string" and sub ~= "") and ("Craftonomics (" .. sub .. ")") or "Craftonomics"
 	elseif db.provider == "tsm" then
 		return "|cffff6666TSM is not loaded|r"
 	elseif db.provider == "auctionator" then
@@ -159,3 +162,27 @@ end
 
 ns.Listen("SettingChanged", ns.InvalidatePrices)
 ns.Listen("ItemInfoLoaded", ns.InvalidatePrices)
+
+local function onExternalPricesChanged()
+	ns.InvalidatePrices()
+	if ns.Fire then ns.Fire("PricesChanged") end
+end
+
+local craftonomicsHooked = false
+local function hookCraftonomics()
+	if craftonomicsHooked then return end
+	local api = CraftonomicsAPI
+	if type(api) == "table" and type(api.RegisterPriceCallback) == "function" then
+		craftonomicsHooked = true
+		pcall(api.RegisterPriceCallback, onExternalPricesChanged)
+	end
+end
+
+if ns.On then
+	ns.On("PLAYER_LOGIN", hookCraftonomics)
+	ns.On("ADDON_LOADED", function(_, name)
+		if name == "Craftonomics" then hookCraftonomics() end
+	end)
+	ns.On("AUCTION_HOUSE_CLOSED", onExternalPricesChanged)
+end
+hookCraftonomics()

@@ -385,6 +385,10 @@ ns.On("BAG_UPDATE_DELAYED", function()
 	if ns.charKey then rescan() end
 end)
 
+ns.On("PLAYERBANKSLOTS_CHANGED", function()
+	if ns.charKey and bankMode then rescan() end
+end)
+
 ns.On("PLAYER_MONEY", function()
 	if not ns.charKey then return end
 	ns.CharData().money = GetMoney()
