@@ -1,4 +1,4 @@
-## Interface: 120100, 120105, 120107, 50504, 20505, 20506, 16001, 11509
+## Interface: 120107, 50504, 20506, 16001, 11509
 ## Title: Hoard Value
 ## Notes: How much your character and your account are worth in gold: gold, bags, bank and warband bank, priced with TSM, Auctionator or Craftonomics. Type /hoard.
 ## Author: Archdude
