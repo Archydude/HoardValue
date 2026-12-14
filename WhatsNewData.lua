@@ -2,10 +2,14 @@
 ArchdudeWhatsNew:Register("HoardValue", {
 	title = "Hoard Value",
 	icon = "Interface\\Icons\\INV_Misc_Coin_01",
-	version = "1.6.4",
+	version = "1.7.0",
 	seen = "HoardValueWhatsNew",
 	saved = { "HoardValueDB" },
 	changes = {
+		{ "1.7.0",
+			"|cffffd100Separate WoW Forever rulesets:|r on WoW Forever, your |cffffd100Account|r total, |cffffd100By character|r list, minimap tooltip, and |cffffd100Hoard Info|r item tooltips now count only characters in your current ruleset (Normal, PvP, Roleplay, Roleplay PvP, or Hardcore) instead of mixing separate economies together. The header and minimap tooltip show which ruleset is active, and a new |cffffd100Include other rulesets|r option under What counts lets you combine them again if you want.",
+			"Characters already saved with a realm name are matched to their ruleset automatically; any character saved without a realm name joins its ruleset the next time you log in on it.",
+		},
 		{ "1.6.4",
 			"|cffffd100Live Craftonomics prices and source label:|r when pricing with |cffffd100Craftonomics|r (5.35.2 or later), the window, bag value, and minimap tooltip now update automatically after auction house scans and Craftonomics option changes, and the footer shows Craftonomics' active price source (such as |cffffd100Craftonomics (Freshest: Auctionator)|r or |cffffd100Craftonomics (Freshest: Scan)|r).",
 			"Fixed: moving items around inside your bank updates your saved bank snapshot reliably, and closing the auction house refreshes prices right away.",
@@ -38,9 +42,6 @@ ArchdudeWhatsNew:Register("HoardValue", {
 			"|cffffd100Bags value in your bag window:|r what the items in your bags are worth now shows at the bottom of the game's own bag window, left of your gold. Hover it for this character's total, click it to open Hoard Value. Bag addons that replace the game's bags don't show it.",
 			"|cffffd100What you pick up is worth:|r when you loot an item or are handed one, a chat line only you see says what it's worth, with the price of each for a stack. A new option sets a minimum value, so only the good finds are mentioned. Soulbound items are only mentioned with Count soulbound items on.",
 			"Both are on by default and can be turned off in the options.",
-		},
-		{ "1.3.2",
-			"Fixed on WoW Forever: items in your reagent bag were counted as bank instead of bags, your keyring was counted as bank, and bank tabs after the fifth weren't counted. Open your bank once on each Forever character to clear the old bank count.",
 		},
 	},
 })

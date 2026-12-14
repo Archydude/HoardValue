@@ -60,8 +60,10 @@ end
 local function buildIndex()
 	index, groupOfID, tierOfID = {}, {}, {}
 	for charKey, c in pairs(ns.db.chars) do
-		addItems(c.bags, charKey, "bags")
-		addItems(c.bank, charKey, "bank")
+		if not ns.CharIncluded or ns.CharIncluded(charKey, c) then
+			addItems(c.bags, charKey, "bags")
+			addItems(c.bank, charKey, "bank")
+		end
 	end
 	if ns.HAS_WARBAND then addItems(ns.db.warband.items, WARBAND, "bank") end
 end
@@ -83,6 +85,9 @@ end
 
 ns.Listen("DataChanged", function() index = nil end)
 ns.Listen("ItemInfoLoaded", function() index = nil end)
+ns.Listen("SettingChanged", function(_, key)
+	if key == "allRulesets" then index = nil end
+end)
 
 ---------------------------------------------------------------------------
 -- Tooltip lines
@@ -90,12 +95,20 @@ ns.Listen("ItemInfoLoaded", function() index = nil end)
 
 local number = BreakUpLargeNumbers
 
--- "Name", with the realm added for characters on another realm.
+-- "Name", with the realm (or different WoW Forever ruleset) added when elsewhere.
 local function charName(c, key)
 	local name = ns.ClassColored(c.name and c or { name = key })
-	local here = ns.RealmName()
-	if here and c.realm and c.realm ~= "" and c.realm ~= here then
-		name = name .. " |cff888888(" .. c.realm .. ")|r"
+	local tag
+	if ns.IS_FOREVER then
+		local hereRS = ns.CurrentRuleset and ns.CurrentRuleset()
+		local rs = ns.CharRuleset and ns.CharRuleset(c, key)
+		if hereRS and rs and rs ~= hereRS then tag = rs end
+	else
+		local here = ns.RealmName()
+		if here and c.realm and c.realm ~= "" and c.realm ~= here then tag = c.realm end
+	end
+	if tag then
+		name = name .. " |cff888888(" .. tag .. ")|r"
 	end
 	return name
 end

@@ -107,7 +107,11 @@ function ns.BuildReport(scope)
 	if scope == "char" then
 		addCharacter(r, ns.CharData(), "")
 	else
-		for _, c in pairs(ns.db.chars) do addCharacter(r, c, (c.name or "?") .. ": ") end
+		for key, c in pairs(ns.db.chars) do
+			if not ns.CharIncluded or ns.CharIncluded(key, c) then
+				addCharacter(r, c, (c.name or "?") .. ": ")
+			end
+		end
 		if ns.WarbandCounted() then addWarband(r) end
 	end
 	return finish(r)
@@ -117,16 +121,20 @@ end
 function ns.BuildCharacterRows()
 	local rows = {}
 	for key, c in pairs(ns.db.chars) do
-		local r = newReport()
-		addCharacter(r, c, "")
-		local gold = c.money or 0
-		local items = r.sections.bags + r.sections.bank
-		rows[#rows + 1] = {
-			kind = "char", charKey = key, char = c,
-			name = (c.name or key):lower(), search = ((c.name or "") .. "\n" .. (c.realm or "")):lower(),
-			gold = gold, bags = r.sections.bags, bank = r.sections.bank, items = items,
-			value = gold + items, scanned = c.bankScanned,
-		}
+		if not ns.CharIncluded or ns.CharIncluded(key, c) then
+			local r = newReport()
+			addCharacter(r, c, "")
+			local gold = c.money or 0
+			local items = r.sections.bags + r.sections.bank
+			local ruleset = ns.CharRuleset and ns.CharRuleset(c, key) or ""
+			rows[#rows + 1] = {
+				kind = "char", charKey = key, char = c,
+				name = (c.name or key):lower(),
+				search = ((c.name or "") .. "\n" .. (c.realm or "") .. "\n" .. ruleset):lower(),
+				gold = gold, bags = r.sections.bags, bank = r.sections.bank, items = items,
+				value = gold + items, scanned = c.bankScanned,
+			}
+		end
 	end
 
 	if ns.WarbandCounted() then

@@ -97,6 +97,10 @@ local function createSettings()
 		checkbox("countWarband", "Include the warband bank",
 			"Add the warband bank's gold and items to the account total. It's shared by all your characters, so it counts once.")
 	end
+	if ns.IS_FOREVER then
+		checkbox("allRulesets", "Include other rulesets",
+			"Add characters from other WoW Forever rulesets (Normal, PvP, Roleplay, Hardcore) to your account total, By character list and Hoard Info tooltips. Off by default, since each ruleset has its own economy.")
+	end
 
 	header("Prices")
 	dropdown("provider", "Price addon", {

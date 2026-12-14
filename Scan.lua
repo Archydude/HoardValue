@@ -273,6 +273,9 @@ local function scanBags()
 	local c = ns.CharData()
 	c.name = ns.PlayerName()
 	c.realm = ns.RealmName() or c.realm
+	if ns.IS_FOREVER then
+		c.ruleset = ns.CurrentRuleset() or c.ruleset
+	end
 	c.class = select(2, UnitClass("player"))
 	c.money = GetMoney()
 	c.bags = scanContainers(BAGS)
@@ -343,34 +346,57 @@ local function moveChar(chars, from, to)
 	if not old or from == to then return end
 	if not c then
 		chars[to] = old
-	elseif (old.bankScanned or 0) > (c.bankScanned or 0) then
-		c.bank, c.bankScanned = old.bank, old.bankScanned
+	else
+		if (old.bankScanned or 0) > (c.bankScanned or 0) then
+			c.bank, c.bankScanned = old.bank, old.bankScanned
+		end
+		if not c.ruleset and old.ruleset then c.ruleset = old.ruleset end
 	end
 	chars[from] = nil
 end
 
 -- This character's key in the saved data, "Name-Realm". Also moves over what
--- was saved for it under an older or realmless key.
+-- was saved for it under an older, ruleset-only, or realmless key.
 local function resolveCharKey()
 	local chars, name = ns.db.chars, ns.PlayerName()
 	local realm = GetNormalizedRealmName()
 	if not realm or realm == "" then realm = (GetRealmName() or ""):gsub("[%s%-]", "") end
-	local key, realmless = name .. "-" .. realm, name .. "-"
+	local here = ns.IS_FOREVER and ns.CurrentRuleset and ns.CurrentRuleset() or nil
+	local rsKey = here and here:gsub("[%s%-]", "") or nil
+	local realmless = name .. "-"
+	local rulesetKey = rsKey and (name .. "-" .. rsKey) or nil
+	local key = name .. "-" .. realm
 	if realm == "" then
-		-- The game gave no realm name (see ns.RealmName): this is the character
-		-- already saved with this name, when there's just one.
+		-- The game gave no realm name (see ns.RealmName): match an existing
+		-- entry with this name in the same ruleset, when there's just one.
 		local found, count = nil, 0
 		for savedKey, c in pairs(chars) do
-			if savedKey ~= realmless and c.name == name then found, count = savedKey, count + 1 end
+			if savedKey ~= realmless and c.name == name then
+				local rs = ns.CharRuleset and ns.CharRuleset(c, savedKey) or nil
+				if not here or not rs or rs == here then
+					found, count = savedKey, count + 1
+				end
+			end
 		end
-		if count == 1 then key = found end
+		if count == 1 then
+			key = found
+		elseif rulesetKey then
+			-- Separate empty-realm Forever characters by ruleset so same-named
+			-- characters on Normal and PvP never overwrite each other.
+			key = rulesetKey
+		end
 	else
 		-- Older versions saved Forever characters under their first name only.
 		local oldKey = UnitName("player") .. "-" .. realm
 		if not chars[key] then moveChar(chars, oldKey, key) end
+		if rulesetKey and rulesetKey ~= key then moveChar(chars, rulesetKey, key) end
 	end
-	-- Saved while the game gave no realm name.
-	moveChar(chars, realmless, key)
+	-- Saved while the game gave no realm name (only move if same/unknown ruleset).
+	local old = chars[realmless]
+	local oldRS = old and ns.CharRuleset and ns.CharRuleset(old, realmless) or nil
+	if old and (not here or not oldRS or oldRS == here) then
+		moveChar(chars, realmless, key)
+	end
 	return key
 end
 

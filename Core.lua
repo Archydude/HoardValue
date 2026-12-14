@@ -34,9 +34,73 @@ ns.ADDON_NAME = ADDON_NAME
 
 ns.IS_RETAIL = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE
 ns.TOC_VERSION = select(4, GetBuildInfo()) -- e.g. 11509 Era, 16001 Forever, 20506 TBC, 50504 MoP
-ns.IS_FOREVER = ns.TOC_VERSION >= 16000 and ns.TOC_VERSION < 20000
+ns.IS_FOREVER = (WOW_PROJECT_CAMELOT ~= nil and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT)
+	or (ns.TOC_VERSION >= 16000 and ns.TOC_VERSION < 20000)
 -- Forever looks like Retail; Era, TBC and MoP Classic keep the classic look.
 ns.MODERN_UI = ns.IS_RETAIL or ns.IS_FOREVER
+
+-- Infers a WoW Forever ruleset from a saved realm name or key suffix, for
+-- characters saved before rulesets were recorded explicitly.
+function ns.InferRuleset(text)
+	if type(text) ~= "string" or text == "" then return nil end
+	local s = text:lower()
+	if s:find("hardcore", 1, true) then return "Hardcore" end
+	local hasRP = s:find("roleplay", 1, true) ~= nil
+		or s:find("%f[%w]rp%f[%W]") ~= nil
+		or s:find("%d+rp$") ~= nil
+		or s:find("rppvp", 1, true) ~= nil
+	local hasPvP = s:find("pvp", 1, true) ~= nil
+	if hasRP and hasPvP then return "Roleplay PvP" end
+	if hasRP then return "Roleplay" end
+	if hasPvP then return "PvP" end
+	if s:find("normal", 1, true) or s:find("pve", 1, true) or s:find("camwow", 1, true) then
+		return "Normal"
+	end
+	return nil
+end
+
+-- The saved (or inferred) WoW Forever ruleset of a character record, or nil.
+function ns.CharRuleset(c, key)
+	if c and c.ruleset and c.ruleset ~= "" then return c.ruleset end
+	local inferred = c and ns.InferRuleset(c.realm)
+	if inferred then return inferred end
+	if type(key) == "string" then
+		local realmPart = key:match("%-(.+)$")
+		if realmPart then return ns.InferRuleset(realmPart) end
+	end
+	return nil
+end
+
+-- This character's active WoW Forever ruleset ("Normal", "PvP", "Roleplay",
+-- "Roleplay PvP", or "Hardcore"), or nil outside WoW Forever.
+function ns.CurrentRuleset()
+	if not ns.IS_FOREVER then return nil end
+	local rules = C_GameRules and C_GameRules.IsGameRuleActive
+	local ids = Enum and Enum.GameRule
+	if rules and ids then
+		local function active(id) return id ~= nil and rules(id) end
+		local rp, pvp = active(ids.RPRuleset), active(ids.PvPRuleset)
+		if active(ids.HardcoreRuleset) then return "Hardcore" end
+		if rp and pvp then return "Roleplay PvP" end
+		if rp then return "Roleplay" end
+		if pvp then return "PvP" end
+		return "Normal"
+	end
+	local c = ns.charKey and ns.db and ns.db.chars and ns.db.chars[ns.charKey]
+	return ns.InferRuleset(GetRealmName()) or (c and ns.CharRuleset(c, ns.charKey))
+end
+
+-- Whether a saved character counts in account totals, By character, and Hoard
+-- Info tooltips. On WoW Forever, rulesets (Normal, PvP, Roleplay, Hardcore)
+-- have separate economies and don't mix unless "Include other rulesets" is on.
+function ns.CharIncluded(key, c)
+	if not ns.IS_FOREVER then return true end
+	if key and key == ns.charKey then return true end
+	if ns.db and ns.db.allRulesets then return true end
+	local here = ns.CurrentRuleset()
+	if not here then return true end
+	return ns.CharRuleset(c, key) == here
+end
 
 ---------------------------------------------------------------------------
 -- Events and messages
@@ -101,7 +165,7 @@ end
 -- HoardValueDB keeps the settings below at its top level (the options page
 -- binds to them by key), plus:
 --   version              layout version, see migrate()
---   chars["Name-Realm"]  { name, realm, class, money, updated, bags, bank, bankScanned }
+--   chars["Name-Realm"]  { name, realm, ruleset, class, money, updated, bags, bank, bankScanned }
 --   warband              { money, items, scanned }
 --   pos                  window position
 --   minimapIcon          minimap button position, kept by LibDBIcon
@@ -117,6 +181,7 @@ ns.DEFAULTS = {
 	realistic = false,     -- lower of market / lowest auction, minus the AH cut
 	countBound = false,    -- soulbound / warbound items, at vendor price
 	countWarband = true,   -- warband bank in the account total
+	allRulesets = false,   -- WoW Forever: include characters from other rulesets (Normal, PvP, RP, Hardcore)
 	showZero = false,      -- list items that are worth nothing
 	listAll = false,       -- list everything, bound items too, even if not counted
 	precision = "gold",    -- smallest coin shown: "copper" | "silver" | "gold"

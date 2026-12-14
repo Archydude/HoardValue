@@ -30,13 +30,13 @@ read_globals = {
 
 	-- Game API
 	"Auctionator", "CraftonomicsAPI", "LibStub", "TSM_API",
-	"C_Bank", "C_Container", "C_Item", "C_Timer", "C_TooltipInfo", "C_TradeSkillUI", "TooltipDataProcessor",
+	"C_Bank", "C_Container", "C_GameRules", "C_Item", "C_Timer", "C_TooltipInfo", "C_TradeSkillUI", "TooltipDataProcessor",
 	"Enum", "ItemLocation",
 	"GetBuildInfo", "GetItemInfo", "GetItemInfoInstant",
 	"GetMoney", "GetMoneyString", "GetNormalizedRealmName", "GetRealmName",
 	"UnitClass", "UnitName",
 	"BANK_CONTAINER", "NUM_BAG_SLOTS", "NUM_BANKBAGSLOTS",
-	"RAID_CLASS_COLORS", "SOUNDKIT", "WOW_PROJECT_ID", "WOW_PROJECT_MAINLINE",
+	"RAID_CLASS_COLORS", "SOUNDKIT", "WOW_PROJECT_CAMELOT", "WOW_PROJECT_ID", "WOW_PROJECT_MAINLINE",
 
 	-- UI
 	"AddonCompartmentFrame", "GameTooltip", "ItemRefTooltip", "Minimap", "UIParent", "UISpecialFrames",

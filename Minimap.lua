@@ -31,7 +31,9 @@ local function fillTooltip(tooltip)
 	end
 	tooltip:SetText("Hoard Value")
 	tooltip:AddDoubleLine(ns.PlayerName(), ns.Money(totals.char), 1, 1, 1, 1, 1, 1)
-	tooltip:AddDoubleLine("Account", ns.Money(totals.account), 1, 1, 1, 1, 1, 1)
+	local ruleset = ns.IS_FOREVER and not ns.db.allRulesets and ns.CurrentRuleset and ns.CurrentRuleset()
+	local accountLabel = ruleset and ("Account (" .. ruleset .. ")") or "Account"
+	tooltip:AddDoubleLine(accountLabel, ns.Money(totals.account), 1, 1, 1, 1, 1, 1)
 	tooltip:AddLine(" ")
 	tooltip:AddLine("Click to open, right-click for options", 0.6, 0.6, 0.6)
 end

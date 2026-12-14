@@ -52,7 +52,7 @@ Loot an item, or get handed one, and a chat line only you see says what it's wor
 What you'd actually get: each item at the lower of its market value and the cheapest auction, minus the 5% cut.
 
 ### Retail and Classic
-Works on **Retail**, **Mists of Pandaria Classic**, **TBC Anniversary**, **WoW Forever** and **Classic Era** (including Season of Discovery and Hardcore).
+Works on **Retail**, **Mists of Pandaria Classic**, **TBC Anniversary**, **WoW Forever** (keeping Normal, PvP, Roleplay and Hardcore rulesets separate) and **Classic Era** (including Season of Discovery and Hardcore).
 
 ### How to use
 1. Click the coin button on the minimap, or type **/hoard**.
@@ -75,11 +75,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\HoardValue-1.6.4.zip`
+**File:** `dist\HoardValue-1.7.0.zip`
 
 **Display name**
 ```
-Hoard Value 1.6.4
+Hoard Value 1.7.0
 ```
 
 **Release type:** `Release`
@@ -88,6 +88,10 @@ Hoard Value 1.6.4
 
 **Changelog** (paste only the newest part; 1.0.0 is already on CurseForge)
 ```markdown
+1.7.0
+- **Separate WoW Forever rulesets:** on WoW Forever, your **Account** total, **By character** list, minimap tooltip, and **Hoard Info** item tooltips now count only characters in your current ruleset (Normal, PvP, Roleplay, Roleplay PvP, or Hardcore) instead of mixing separate economies together. The header and minimap tooltip show which ruleset is active, and a new **Include other rulesets** option under *What counts* lets you combine them again if you want.
+- Characters already saved with a realm name are matched to their ruleset automatically; any character saved without a realm name joins its ruleset the next time you log in on it.
+
 1.6.4
 - **Live Craftonomics prices and source label:** when pricing with **Craftonomics** (5.35.2 or later), the window, bag value, and minimap tooltip now update automatically after auction house scans and Craftonomics option changes, and the footer shows Craftonomics' active price source (such as `Craftonomics (Freshest: Auctionator)` or `Craftonomics (Freshest: Scan)`).
 - Fixed: moving items around inside your bank updates your saved bank snapshot reliably, and closing the auction house refreshes prices right away.

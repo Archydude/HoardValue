@@ -38,6 +38,7 @@ Click the gear in the window, right-click the minimap button, type `/hoard optio
 |---|---|
 | Count soulbound items | Off by default. Soulbound and warbound items can't go on the auction house, so when on they count at what a vendor pays. |
 | Include the warband bank | Retail only. On by default. Adds the warband bank's gold and items to the account total, once. |
+| Include other rulesets | WoW Forever only. Off by default. By default, Account totals, By character and Hoard Info tooltips only count characters in your current ruleset (Normal, PvP, Roleplay, Roleplay PvP or Hardcore). Turn on to combine all rulesets. |
 | Price addon | Automatic (TSM, then Auctionator for anything TSM has no price for, then Craftonomics for anything neither has a price for), TSM only, Auctionator only, or Craftonomics only. |
 | TSM price | Market value (default), lowest auction right now, the lower of those two, historical price or region market average. |
 | Realistic value | Off by default. Also a checkbox in the window. |

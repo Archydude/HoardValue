@@ -65,11 +65,32 @@ local ITEM_COLUMNS = {
 		text = function(row) return row.where end },
 }
 
+local function charLocation(c, key)
+	local realm = c and c.realm or ""
+	if ns.IS_FOREVER then
+		local rs = ns.CharRuleset and ns.CharRuleset(c, key)
+		if realm ~= "" then
+			if rs and not realm:lower():find(rs:lower(), 1, true) then
+				return realm .. " (" .. rs .. ")"
+			end
+			return realm
+		end
+		return rs or ""
+	end
+	return realm
+end
+
+local function charLabel(c, key)
+	local name = ns.ClassColored(c)
+	local loc = charLocation(c, key)
+	return loc ~= "" and (name .. " - " .. loc) or name
+end
+
 local CHAR_COLUMNS = {
 	{ key = "name", title = "Character", width = 200, justify = "LEFT",
 		text = function(row)
 			if row.kind == "warband" then return "|cff66bbffWarband bank|r" end
-			return ns.ClassColored(row.char) .. " " .. grey(row.char.realm or "")
+			return ns.ClassColored(row.char) .. " " .. grey(charLocation(row.char, row.charKey))
 		end },
 	{ key = "gold", title = "Gold", width = 115, justify = "RIGHT", numeric = true,
 		text = function(row) return ns.Money(row.gold) end },
@@ -157,7 +178,7 @@ local function characterTooltip(row)
 		return
 	end
 	local c = row.char
-	GameTooltip:SetText(ns.ClassColored(c) .. " - " .. (c.realm or ""))
+	GameTooltip:SetText(charLabel(c, row.charKey))
 	line("Gold", ns.Money(row.gold))
 	line("Bags", ns.Money(row.bags))
 	line("Bank", row.scanned and ns.Money(row.bank) or "not scanned")
@@ -293,7 +314,7 @@ local function onRowClick(rowFrame, mouseButton)
 	elseif row.kind == "item" and mouseButton == "RightButton" then
 		itemMenu(rowFrame, row)
 	elseif row.kind == "char" and row.charKey ~= ns.charKey and mouseButton == "RightButton" then
-		local label = ns.ClassColored(row.char) .. " - " .. (row.char.realm or "")
+		local label = charLabel(row.char, row.charKey)
 		if MenuUtil then
 			MenuUtil.CreateContextMenu(rowFrame, function(_, root)
 				root:CreateTitle(label)
@@ -449,12 +470,19 @@ local function footerText()
 			warn("Open your bank once to include it")
 		end
 	else
-		local missing = 0
-		for _, c in pairs(ns.db.chars) do
-			if not c.bankScanned then missing = missing + 1 end
+		local missing, unknownRuleset = 0, 0
+		for key, c in pairs(ns.db.chars) do
+			if not ns.CharIncluded or ns.CharIncluded(key, c) then
+				if not c.bankScanned then missing = missing + 1 end
+			elseif ns.IS_FOREVER and not ns.db.allRulesets and ns.CharRuleset and not ns.CharRuleset(c, key) then
+				unknownRuleset = unknownRuleset + 1
+			end
 		end
 		if missing > 0 then
 			warn(format("%d character%s without a bank scan", missing, missing == 1 and "" or "s"))
+		end
+		if unknownRuleset > 0 then
+			warn(format("%d character%s without a ruleset (log in once)", unknownRuleset, unknownRuleset == 1 and "" or "s"))
 		end
 		if ns.WarbandCounted() and not ns.db.warband.scanned then warn("Warband bank not scanned yet") end
 	end
@@ -471,11 +499,15 @@ end
 local function updateSummary()
 	if shown.scope == "char" then
 		local c = ns.CharData()
-		frame.scope:SetText(ns.ClassColored(c) .. "  " .. grey(c.realm or ""))
+		frame.scope:SetText(ns.ClassColored(c) .. "  " .. grey(charLocation(c, ns.charKey)))
 	else
 		local count = 0
-		for _ in pairs(ns.db.chars) do count = count + 1 end
-		frame.scope:SetText(format("Account  " .. grey("%d character%s"), count, count == 1 and "" or "s"))
+		for key, c in pairs(ns.db.chars) do
+			if not ns.CharIncluded or ns.CharIncluded(key, c) then count = count + 1 end
+		end
+		local ruleset = ns.IS_FOREVER and not ns.db.allRulesets and ns.CurrentRuleset and ns.CurrentRuleset()
+		local heading = ruleset and ("Account (" .. ruleset .. ")") or "Account"
+		frame.scope:SetText(format("%s  " .. grey("%d character%s"), heading, count, count == 1 and "" or "s"))
 	end
 	frame.total:SetText(ns.Money(shown.report.total))
 	frame.breakdown:SetText(breakdownText())
