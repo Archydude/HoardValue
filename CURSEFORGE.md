@@ -75,11 +75,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\HoardValue-1.7.0.zip`
+**File:** `dist\HoardValue-1.7.1.zip`
 
 **Display name**
 ```
-Hoard Value 1.7.0
+Hoard Value 1.7.1
 ```
 
 **Release type:** `Release`
@@ -88,6 +88,9 @@ Hoard Value 1.7.0
 
 **Changelog** (paste only the newest part; 1.0.0 is already on CurseForge)
 ```markdown
+1.7.1
+- Fixed: the bags value shown at the bottom of the game's bag window no longer overlaps tracked currencies in the same bar. It now shifts past your tracked currencies, shrinks to the pouch icon when space is tight, or hides if there isn't room for both, and repositions automatically as your tracked currencies change.
+
 1.7.0
 - **Separate WoW Forever rulesets:** on WoW Forever, your **Account** total, **By character** list, minimap tooltip, and **Hoard Info** item tooltips now count only characters in your current ruleset (Normal, PvP, Roleplay, Roleplay PvP, or Hardcore) instead of mixing separate economies together. The header and minimap tooltip show which ruleset is active, and a new **Include other rulesets** option under *What counts* lets you combine them again if you want.
 - Characters already saved with a realm name are matched to their ruleset automatically; any character saved without a realm name joins its ruleset the next time you log in on it.

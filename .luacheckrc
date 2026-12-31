@@ -26,7 +26,7 @@ globals = {
 read_globals = {
 	-- Lua extras WoW adds
 	"strsplit", "strtrim", "tinsert", "wipe", "time",
-	"geterrorhandler", "issecretvalue", "securecallfunction",
+	"geterrorhandler", "hooksecurefunc", "issecretvalue", "securecallfunction",
 
 	-- Game API
 	"Auctionator", "CraftonomicsAPI", "LibStub", "TSM_API",

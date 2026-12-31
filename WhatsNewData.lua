@@ -2,10 +2,13 @@
 ArchdudeWhatsNew:Register("HoardValue", {
 	title = "Hoard Value",
 	icon = "Interface\\Icons\\INV_Misc_Coin_01",
-	version = "1.7.0",
+	version = "1.7.1",
 	seen = "HoardValueWhatsNew",
 	saved = { "HoardValueDB" },
 	changes = {
+		{ "1.7.1",
+			"Fixed: the bags value shown at the bottom of the game's bag window no longer overlaps tracked currencies in the same bar. It now shifts past your tracked currencies, shrinks to the pouch icon when space is tight, or hides if there isn't room for both, and repositions automatically as your tracked currencies change.",
+		},
 		{ "1.7.0",
 			"|cffffd100Separate WoW Forever rulesets:|r on WoW Forever, your |cffffd100Account|r total, |cffffd100By character|r list, minimap tooltip, and |cffffd100Hoard Info|r item tooltips now count only characters in your current ruleset (Normal, PvP, Roleplay, Roleplay PvP, or Hardcore) instead of mixing separate economies together. The header and minimap tooltip show which ruleset is active, and a new |cffffd100Include other rulesets|r option under What counts lets you combine them again if you want.",
 			"Characters already saved with a realm name are matched to their ruleset automatically; any character saved without a realm name joins its ruleset the next time you log in on it.",
@@ -37,11 +40,6 @@ ArchdudeWhatsNew:Register("HoardValue", {
 		},
 		{ "1.4.1",
 			"Fixed: after you opened Hoard Value's options, the game's own options could show the error \"AddOn 'HoardValue' tried to call the protected function 'IsUserOAuthed()'\".",
-		},
-		{ "1.4.0",
-			"|cffffd100Bags value in your bag window:|r what the items in your bags are worth now shows at the bottom of the game's own bag window, left of your gold. Hover it for this character's total, click it to open Hoard Value. Bag addons that replace the game's bags don't show it.",
-			"|cffffd100What you pick up is worth:|r when you loot an item or are handed one, a chat line only you see says what it's worth, with the price of each for a stack. A new option sets a minimum value, so only the good finds are mentioned. Soulbound items are only mentioned with Count soulbound items on.",
-			"Both are on by default and can be turned off in the options.",
 		},
 	},
 })
