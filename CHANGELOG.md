@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.2
+- **Decimal gold amounts:** the default **Gold** precision now shows one decimal place (such as `3.5g` or `2,903.8g`, keeping exact whole numbers clean like `4g` and showing silver or copper under 1 gold). Added **Whole gold** under *Show amounts down to* in the options if you prefer rounding to whole gold.
+
 ## 1.7.1
 - Fixed: the bags value shown at the bottom of the game's bag window no longer overlaps tracked currencies in the same bar. It now shifts past your tracked currencies, shrinks to the pouch icon when space is tight, or hides if there isn't room for both, and repositions automatically as your tracked currencies change.
 

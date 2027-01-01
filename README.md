@@ -46,7 +46,7 @@ Click the gear in the window, right-click the minimap button, type `/hoard optio
 | Show bags value in the bag window | On by default. Shows what the items in your bags are worth at the bottom of the game's own bag window, left of your gold. |
 | Say what picked-up items are worth | On by default. A chat line only you see says what an item is worth when you loot it or are handed it. |
 | Only picked-up items worth at least | Any value (default), 1, 10, 100 or 1,000 gold, for the whole stack. |
-| Show amounts down to | Gold (default), silver or copper. |
+| Show amounts down to | Gold with one decimal place (default, e.g. 3.5g), whole gold, silver or copper. |
 | List items with no value | Off by default. Shows quest items, keys and other things nobody pays for. |
 | List every item | Off by default. Lists everything in your bags and banks, including soulbound and warbound items and items with no value. Totals don't change: bound items show their vendor price but stay out of the total unless Count soulbound items is on. |
 | Show who has it on item tooltips | On by default. Lists your characters that have the item, and the warband bank, on item tooltips. |

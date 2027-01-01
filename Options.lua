@@ -131,10 +131,11 @@ local function createSettings()
 		{ 1000, "1,000 gold" },
 	}, "Picked-up items worth less than this, for the whole stack, aren't mentioned in chat.", VarType.Number)
 	dropdown("precision", "Show amounts down to", {
-		{ "gold", "Gold (2,904g)" },
+		{ "gold", "Gold (2,903.8g)" },
+		{ "wholeGold", "Whole gold (2,904g)" },
 		{ "silver", "Silver (2,903g 83s)" },
 		{ "copper", "Copper (2,903g 83s 45c)" },
-	}, "Rounds every amount to this coin. Amounts smaller than one coin still show the next coin down.")
+	}, "How detailed amounts are shown. Gold shows one decimal place (like 3.5g); Whole gold rounds to full gold. Amounts under 1 gold still show silver or copper.")
 	checkbox("showZero", "List items with no value",
 		"Also list items that have no auction or vendor price (quest items, keys...).")
 	checkbox("listAll", "List every item",

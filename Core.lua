@@ -184,7 +184,7 @@ ns.DEFAULTS = {
 	allRulesets = false,   -- WoW Forever: include characters from other rulesets (Normal, PvP, RP, Hardcore)
 	showZero = false,      -- list items that are worth nothing
 	listAll = false,       -- list everything, bound items too, even if not counted
-	precision = "gold",    -- smallest coin shown: "copper" | "silver" | "gold"
+	precision = "gold",    -- smallest coin shown: "copper" | "silver" | "gold" | "wholeGold"
 	minimap = true,
 	bagValue = true,       -- what your bags are worth, in the game's bag window
 	lootValue = true,      -- chat line with an item's value when you pick it up
@@ -225,16 +225,32 @@ end)
 -- Formatting
 ---------------------------------------------------------------------------
 
+-- The coin icon (and spacing) that GetMoneyString puts after the gold number,
+-- e.g. "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t" or "g" in colorblind mode.
+local function goldSuffix()
+	local sample = GetMoneyString(10000, true)
+	return (type(sample) == "string" and sample:match("^1([^%d].*)$"))
+		or "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t"
+end
+
 function ns.Money(copper)
 	copper = math.floor(copper + 0.5)
 	local amount = math.abs(copper)
 	-- Round to the chosen coin. Amounts smaller than that coin keep the next one
 	-- down, so they never show as zero.
 	local precision = ns.db.precision
-	local unit = (precision == "gold" and amount >= 10000 and 10000)
-		or (precision ~= "copper" and amount >= 100 and 100)
-	if unit then amount = math.floor(amount / unit + 0.5) * unit end
-	local text = GetMoneyString(amount, true)
+	local text
+	if precision == "gold" and amount >= 10000 then
+		local tenths = math.floor(amount / 1000 + 0.5)
+		local whole, frac = math.floor(tenths / 10), tenths % 10
+		local wholeText = BreakUpLargeNumbers and BreakUpLargeNumbers(whole) or tostring(whole)
+		text = (frac > 0 and (wholeText .. "." .. frac) or wholeText) .. goldSuffix()
+	else
+		local unit = (precision == "wholeGold" and amount >= 10000 and 10000)
+			or (precision ~= "copper" and amount >= 100 and 100)
+		if unit then amount = math.floor(amount / unit + 0.5) * unit end
+		text = GetMoneyString(amount, true)
+	end
 	return copper < 0 and ("-" .. text) or text
 end
 

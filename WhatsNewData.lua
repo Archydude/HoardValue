@@ -2,10 +2,13 @@
 ArchdudeWhatsNew:Register("HoardValue", {
 	title = "Hoard Value",
 	icon = "Interface\\Icons\\INV_Misc_Coin_01",
-	version = "1.7.1",
+	version = "1.7.2",
 	seen = "HoardValueWhatsNew",
 	saved = { "HoardValueDB" },
 	changes = {
+		{ "1.7.2",
+			"|cffffd100Decimal gold amounts:|r the default |cffffd100Gold|r precision now shows one decimal place (such as |cffffd1003.5g|r or |cffffd1002,903.8g|r, keeping exact whole numbers clean like |cffffd1004g|r and showing silver or copper under 1 gold). Added |cffffd100Whole gold|r under Show amounts down to in the options if you prefer rounding to whole gold.",
+		},
 		{ "1.7.1",
 			"Fixed: the bags value shown at the bottom of the game's bag window no longer overlaps tracked currencies in the same bar. It now shifts past your tracked currencies, shrinks to the pouch icon when space is tight, or hides if there isn't room for both, and repositions automatically as your tracked currencies change.",
 		},
@@ -37,9 +40,6 @@ ArchdudeWhatsNew:Register("HoardValue", {
 		},
 		{ "1.5.0",
 			"|cffffd100Lower of market and lowest:|r a new choice under TSM price in the options. Each item counts at TSM's market value or the lowest auction right now, whichever is lower, so nothing counts for more than it's listed for.",
-		},
-		{ "1.4.1",
-			"Fixed: after you opened Hoard Value's options, the game's own options could show the error \"AddOn 'HoardValue' tried to call the protected function 'IsUserOAuthed()'\".",
 		},
 	},
 })
